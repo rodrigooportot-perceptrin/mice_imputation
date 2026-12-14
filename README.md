@@ -1,16 +1,3 @@
-La imputación multivariable por ecuaciones encadenadas es un enfoque avanzado para la imputación de
-datos faltantes en donde se utilizan múltiples ecuaciones de regresión aplicadas de forma iterativa. Este método estima los valores faltantes utilizando las variables disponibles en el conjunto de datos como predictores en un modelo de regresión, adaptado a la naturaleza de cada variable.
-
-Respecto a la versión 2025, el proceso de imputación fue modificado, aprovechando de mejor manera las fortalezas de MICE. A grandes rasgos, la imputación ahora se ejecuta para cada dimensión de forma completa, utilizando todos los subindicadores que la componen para generar los valores faltantes de esta. A su vez, se añaden columnas auxiliares que varían según la dimensión, tales como población, PIB per cápita, crecimiento promedio del PIB durante los últimos 10 años, índice de desarrollo humano, entre otros. 
-
-Las columnas auxiliares comparten elementos temáticos con la dimensión en cuestión, mientras que otros son indicadores de desarrollo general de un país. Estos valores auxiliares permiten apoyar la imputación de manera general y en casos específicos, como sucede con los países con una mayor ausencia transversal de datos al observar una dimensión completa o el conjunto de datos del ILIA en su totalidad. 
-
-
-En términos mecánicos, la ejecución lleva a cabo 10 iteraciones distintas, cada una con una semilla fija para una aleatoriedad reproducible (números enteros del 0 al 9). Dentro de estas 10 iteraciones, cada una posee otras 100 iteraciones de MICE, que al terminar, entregan los valores sintéticos que sustituyen los casos de ausencia. Finalmente se promedian las 10 iteraciones iniciales, obteniendo el valor final para cada elemento ausente en la dimensión. Esta aproximación permite analizar la estabilidad de las imputaciones en cada subindicador, los casos con mayor divergencia o inestabilidad, entre otros aspectos.
-
-
-----------
-
 ## 3.3. Imputación
 
 ### 3.3.1 Método MICE
@@ -37,25 +24,44 @@ Para adecuarlas al intervalo de puntajes del ILIA, que es la escala en que se im
 
 **Cuadro 9. Variables auxiliares para apoyar la imputación**
 
-> ⚠️ **Verificar contra el PDF:** el texto de esta tabla se extrajo con las columnas desalineadas, por lo que solo se completaron las celdas que se pudieron leer con certeza. Las celdas marcadas con `?` deben confirmarse con el documento original.
-
 | Variable auxiliar | Tipo de variable | Factores habilitantes | I+D+A | Gobernanza |
 |---|---|---|---|---|
 | Población 2025 | Discreta | Utilizada | Utilizada | Utilizada |
-| PIB dólar constante 2015 | Continua | Utilizada | Utilizada | ? |
-| Crecimiento PIB promedio de últimos 5 años (2021 - 2025) | Continua | Utilizada | Utilizada | ? |
-| Índice de desarrollo humano 2023 | Continua | Utilizada | Utilizada | ? |
-| NRI 2025 Access | Continua | ? | ? | ? |
-| NRI 2025 Individuals | Continua | ? | ? | ? |
-| GII 2025 Business Sophistication | Continua | ? | ? | ? |
-| GII 2025 Knowledge Technology Outputs | Continua | ? | ? | ? |
-| Promedio World Governance Indicators Banco Mundial | Continua | ? | ? | ? |
+| PIB dólar constante 2015 | Continua | Utilizada | Utilizada | Utilizada |
+| Crecimiento PIB promedio de últimos 5 años (2021 - 2025) | Continua | Utilizada | Utilizada | Utilizada |
+| Índice de desarrollo humano 2023 | Continua | Utilizada | Utilizada | Utilizada |
+| NRI 2025 Access | Continua | Utilizada | No utilizada | No utilizada |
+| NRI 2025 Individuals | Continua | Utilizada | No utilizada | No utilizada |
+| GII 2025 Business Sophistication | Continua | No utilizada | Utilizada | No utilizada |
+| GII 2025 Knowledge Technology Outputs | Continua | No utilizada | Utilizada | No utilizada |
+| Promedio World Governance Indicators Banco Mundial | Continua | No utilizada | No utilizada | Utilizada |
 
 *Fuente: Elaboración propia.*
 
 **Cuadro X. Valores específicos de columnas auxiliares**
 
-> 🖼️ **Placeholder:** tabla con los valores por país (Argentina a Venezuela) de las columnas: PIB dólar constante 2015 (miles de millones), Crecimiento PIB promedio 2021–2025, NRI 2025 Access, NRI 2025 Individuals, GII 2025 Business Sophistication, GII 2025 Knowledge Technology Outputs, Promedio World Governance Indicators Banco Mundial e Índice de desarrollo humano 2023. Copiar desde el PDF original (la extracción de texto de esta tabla salió desordenada).
+| País | PIB dólar constante 2015 (miles de millones) | Crecimiento PIB promedio últimos 5 años (2021 - 2025) | NRI 2025 Access | NRI 2025 Individuals | GII 2025 Business Sophistication | GII 2025 Knowledge Technology Outputs | Promedio World Governance Indicators Banco Mundial | Índice de desarrollo humano 2023 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Argentina | 609,232576 | 3,526234383 | 68,64 | 38,82 | 26,6 | 18,1 | 54,4269792 | 0,865 |
+| Bolivia | 37,207940 | 2,717420194 | 56,14 | 45,11 | 22,8 | 8,6 | 40,51303425 | 0,733 |
+| Brasil | 2074,494383 | 3,345203143 | 66,82 | 46,42 | 36,6 | 25,8 | 50,90938333 | 0,786 |
+| Chile | 296,005043 | 3,868545567 | 71,63 | 52,56 | 31,7 | 21,8 | 69,76376425 | 0,878 |
+| Colombia | 372,674094 | 4,621323564 | 67,31 | 63,14 | 31 | 19,6 | 50,0432358 | 0,788 |
+| Costa Rica | 80,741595 | 5,422902267 | 63,6 | 54,23 | 28 | 23,4 | 68,44497757 | 0,833 |
+| Cuba | 81,046145 | -2,182280047 | — | — | — | — | 45,62238293 | 0,762 |
+| Ecuador | 112,749553 | 3,781003039 | 55,54 | 51,93 | 22,5 | 13,8 | 45,47226978 | 0,777 |
+| El Salvador | 30,140112 | 4,942171726 | 61,64 | 45,33 | 20,9 | 12,4 | 48,29701587 | 0,678 |
+| Guatemala | 87,606236 | 4,743309382 | 44,52 | 45,21 | 21,7 | 10,9 | 43,93769378 | 0,662 |
+| Honduras | 28,925544 | 5,533706481 | 39,35 | 39,95 | 20,4 | 13,6 | 40,87297195 | 0,645 |
+| Jamaica | 17,322971 | 2,887386757 | 59,08 | 30,61 | 23,6 | 10,4 | 58,64692758 | 0,72 |
+| México | 1353,338023 | 2,955459348 | 66,91 | 49 | 27,8 | 23,5 | 44,89274635 | 0,789 |
+| Panamá | 80,682556 | 8,35401755 | 56,05 | 59 | 18,3 | 15,5 | 55,64346465 | 0,839 |
+| Paraguay | 49,292672 | 4,112830935 | 59,97 | 42,3 | 23,1 | 9,3 | 48,32911682 | 0,756 |
+| Perú | 238,266843 | 4,565996888 | 58,9 | 59,66 | 21,3 | 13,7 | 49,58471172 | 0,794 |
+| República Dominicana | 106,991488 | 5,70271942 | 61,11 | 51,5 | 26 | 11 | 57,2607408 | 0,776 |
+| Trinidad y Tobago | 22,145074 | 0,6664838481 | 57,9 | 31,46 | 17 | 10,2 | 55,44342863 | 0,807 |
+| Uruguay | 65,576691 | 3,264544546 | 74,04 | 50,24 | 22,1 | 20 | 74,6667034 | 0,862 |
+| Venezuela | 43,312814 | 3,963613035 | — | — | 22,9 | 6,6 | 23,94001985 | 0,709 |
 
 *Fuente: Elaboración propia.*
 
@@ -160,19 +166,19 @@ De tener un $\beta_{post}$ fijo en un proceso determinístico, esto inutilizarí
 
 Ciertos subindicadores del índice ilustran la evolución del proceso de imputación. Configurando una sola semilla como ejemplo y activando el parámetro que toma muestras de la distribución posterior para los coeficientes de regresión, en la primera figura se observan subindicadores con valores relativamente estables para ejecuciones de MICE ajustadas con un número de iteraciones desde 1 a 30.
 
-> 🖼️ **Placeholder – Figura (página 20 del PDF):** trayectorias de valores imputados por iteración (1 a 30) para subindicadores con **poca dispersión**.
->
-> `![Subindicadores con valores imputados estables](img/mice_estables.png)`
+![Trayectoria de valores imputados a través de n iteraciones (semilla=0): subindicadores estables](img/mice_estables_posterior.png)
 
 Estos presentan poca dispersión, mientras que en la segunda figura se observan trayectorias con gran dispersión y mayor volatilidad. Esto sucede porque en cada ejecución, `BayesianRidge` toma distintos $\beta_{muestreado}$ desde la distribución de la posterior. Estos gráficos no representan convergencia a través de las iteraciones, muestran el tamaño que esta distribución toma: mientras la curva sea más volátil, se debe a una mayor varianza en los valores imputados.
 
-> 🖼️ **Placeholder – Figura (página 21 del PDF):** trayectorias de valores imputados por iteración para subindicadores con **gran dispersión y volatilidad**.
->
-> `![Subindicadores con valores imputados volátiles](img/mice_volatiles.png)`
+![Trayectoria de valores imputados a través de n iteraciones (semilla=0): subindicadores volátiles](img/mice_volatiles_posterior.png)
 
 Al ajustar el parámetro `sample_posterior = False`, sí se observa la convergencia propiamente tal de las imputaciones a sus estimaciones puntuales provenientes desde los coeficientes de regresión $\bar{\beta}_{post}$.
 
 Nótese que, aunque los valores converjan a un número fijo y estable mientras se ejecuten el resto de iteraciones, su dispersión a partir del muestreo de los coeficientes desde la distribución posterior de probabilidad no es visible como en los gráficos anteriores.
+
+![Convergencia con sample_posterior=False: subindicadores estables](img/mice_convergencia_estables.png)
+
+![Convergencia con sample_posterior=False: subindicadores con mayor variación inicial](img/mice_convergencia_dispersos.png)
 
 Este proceso se dificulta a medida que un país carece de más información, ya que MICE tiene menos elementos en los que apoyarse para reducir la incertidumbre de los valores imputados. En la siguiente tabla se encuentran los porcentajes de ausencia para las dimensiones del índice.
 
@@ -215,6 +221,6 @@ Luego, viendo los datos de manera conjunta, la regresión del estimador que mode
 
 El ejercicio de imputación de elementos ausentes está ligado inherentemente a incógnitas difíciles de calcular o ajustar. Los valores desconocidos habitan en un rango que se estima plausible, pero generado exclusivamente con los datos disponibles en este ejercicio, arrastrando un sesgo de diseño. Es por esto que los resultados deben entenderse como una aproximación, considerando las restricciones sujetas a los datos, sus formas de distribución, las relaciones entre estos, así como las suposiciones que el modelo de imputación requiere, entre otros aspectos.
 
+### 3.3.2 Imputaciones especiales
 
-
-
+Mencionar caso específico de imputación en habilidades de inglés, donde Jamaica y TyT reciben valores arbitrarios de 100 como puntaje por su inglés nativo.
