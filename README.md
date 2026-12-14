@@ -220,7 +220,3 @@ El supuesto de linealidad es mucho más complejo de abordar. Distintos subindica
 Luego, viendo los datos de manera conjunta, la regresión del estimador que modela la relación entre subindicadores es una combinación lineal de estos, lo que es más complejo que la mera linealidad entre pares de subindicadores. No obstante, cada variable incompleta tiene su propio modelo con sus propios coeficientes, variando la intensidad o naturaleza de su relación respecto a las otras variables. Esta fortaleza, mediante el encadenamiento de MICE a través de múltiples iteraciones, es lo que permite capturar relaciones más complejas que una sola regresión puede lograr, atenuando algunas de las limitaciones anteriormente mencionadas.
 
 El ejercicio de imputación de elementos ausentes está ligado inherentemente a incógnitas difíciles de calcular o ajustar. Los valores desconocidos habitan en un rango que se estima plausible, pero generado exclusivamente con los datos disponibles en este ejercicio, arrastrando un sesgo de diseño. Es por esto que los resultados deben entenderse como una aproximación, considerando las restricciones sujetas a los datos, sus formas de distribución, las relaciones entre estos, así como las suposiciones que el modelo de imputación requiere, entre otros aspectos.
-
-### 3.3.2 Imputaciones especiales
-
-Mencionar caso específico de imputación en habilidades de inglés, donde Jamaica y TyT reciben valores arbitrarios de 100 como puntaje por su inglés nativo.
